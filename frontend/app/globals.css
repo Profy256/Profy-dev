@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap');
+
+@layer base {
+  body {
+    @apply bg-surface text-white antialiased;
+    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  }
+
+  ::selection {
+    @apply bg-brand/30;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-panel border border-white/5 rounded-xl shadow-xl;
+  }
+
+  .glow-text {
+    @apply text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-violet-500;
+  }
+
+  .brutalist-label {
+    @apply text-[10px] font-black uppercase tracking-widest text-white/30;
+  }
+}
+
+/* Ambient background gradient */
+.atmosphere {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 100% 0%,   rgba(251, 113, 133, 0.03) 0%, transparent 40%),
+    radial-gradient(circle at 0%   100%, rgba(139, 92,  246, 0.03) 0%, transparent 40%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Prism syntax highlight overrides */
+pre[class*='language-'],
+code[class*='language-'] {
+  background: transparent !important;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  line-height: 1.6;
+}

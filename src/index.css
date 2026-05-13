@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-brand: #fb7185; /* Pink 500 */
+  --color-panel: #080809;
+  --color-surface: #050505;
+  --color-nav: #0a0a0b;
+}
+
+@layer base {
+  body {
+    @apply bg-surface text-white antialiased selection:bg-brand/30;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-panel border border-white/5 rounded-xl shadow-xl;
+  }
+  
+  .glow-text {
+    @apply text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-violet-500;
+  }
+  
+  .brutalist-label {
+    @apply text-[10px] font-black uppercase tracking-widest text-white/30;
+  }
+}
+
+.atmosphere {
+  position: fixed;
+  inset: 0;
+  background: 
+    radial-gradient(circle at 100% 0%, rgba(251, 113, 133, 0.03) 0%, transparent 40%),
+    radial-gradient(circle at 0% 100%, rgba(139, 92, 246, 0.03) 0%, transparent 40%);
+  z-index: -1;
+  pointer-events: none;
+}
+

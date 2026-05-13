@@ -1,0 +1,6 @@
+# backend binary & env
+/backend/profy-backend
+/backend/.env
+
+# Go module cache
+/backend/vendor/
